@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S. J. Samsul Marzana — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eceef0;
+    --ink:#12161a;
+    --ink-soft:#565f68;
+    --line:#d5d9dd;
+    --card:#ffffff;
+    --accent:#a8721f;
+    --accent-glow:rgba(168,114,31,0.14);
+    --accent-2:#1f6f6b;
+  }
+  html.dark{
+    --paper:#0c0f13;
+    --ink:#e9edf0;
+    --ink-soft:#8b95a0;
+    --line:#1f252c;
+    --card:#12161c;
+    --accent:#e3b361;
+    --accent-glow:rgba(227,179,97,0.16);
+    --accent-2:#4fc3bc;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    transition:background .4s ease, color .4s ease;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:42px 42px;
+    background-attachment:fixed;
+    background-position:-1px -1px;
+  }
+  html.dark body{ background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.01em; }
+  a{color:inherit;}
+  ::selection{background:var(--accent-glow);}
+
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px clamp(20px,5vw,64px);
+    background:color-mix(in srgb, var(--paper) 90%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{font-size:15px; font-weight:600; font-family:'Space Grotesk',sans-serif;}
+  .brand span{ color:var(--accent); }
+  .switch{
+    display:flex; align-items:center; gap:10px;
+    cursor:pointer; background:none; border:none; color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .switch-track{
+    width:42px; height:22px; border-radius:20px;
+    background:var(--line); position:relative;
+    transition:background .3s ease;
+  }
+  .switch-thumb{
+    position:absolute; top:3px; left:3px;
+    width:16px; height:16px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-glow);
+    transition:left .3s ease, background .3s ease;
+  }
+  html.dark .switch-thumb{ left:23px; }
+
+  .hero{
+    padding:clamp(56px,11vw,110px) clamp(20px,5vw,64px) clamp(30px,6vw,60px);
+    max-width:1000px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; color:var(--accent-2);
+    text-transform:uppercase; letter-spacing:0.12em;
+    margin-bottom:24px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px;
+    background:var(--accent); box-shadow:0 0 0 5px var(--accent-glow);
+  }
+  .hero h1{
+    font-size:clamp(38px,6.4vw,68px);
+    font-weight:600;
+    line-height:1.05;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--accent);
+  }
+  .hero .role{
+    font-size:clamp(16px,2vw,19px);
+    color:var(--ink-soft);
+    margin-top:20px;
+    font-weight:400;
+    max-width:600px;
+    line-height:1.65;
+  }
+  .waveform{ margin-top:32px; width:100%; max-width:520px; height:46px; display:block; }
+  .waveform path{
+    fill:none; stroke:var(--accent); stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:600; stroke-dashoffset:600;
+    animation:draw 2.4s ease forwards .3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .hero-links{
+    margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    padding:12px 22px; border-radius:3px;
+    text-decoration:none; font-size:14px; font-weight:500;
+    border:1px solid var(--line);
+    transition:transform .2s ease, border-color .2s ease, background .2s ease;
+    display:inline-block;
+    font-family:'IBM Plex Sans',sans-serif;
+  }
+  .btn:hover{ transform:translateY(-2px); border-color:var(--accent); }
+  .btn.primary{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .btn.primary:hover{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  section{ padding:52px clamp(20px,5vw,64px); max-width:1000px; }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:34px; border-bottom:1px solid var(--line); padding-bottom:14px;
+  }
+  .section-head .mono{ font-size:12px; color:var(--accent); }
+  .section-head h2{ font-size:clamp(22px,3vw,28px); font-weight:600; }
+
+  .about-body{ font-size:16.5px; line-height:1.8; color:var(--ink-soft); max-width:680px; }
+  .about-body strong{ color:var(--ink); font-weight:600; }
+
+  .skill-groups{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px; }
+  .skill-group h3{ font-size:12.5px; font-weight:600; color:var(--accent-2); margin-bottom:13px; text-transform:uppercase; letter-spacing:0.07em; font-family:'IBM Plex Mono',monospace; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    padding:7px 12px; border-radius:3px; font-size:12.5px;
+    background:var(--card); border:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  a.tag{ text-decoration:none; transition:border-color .2s ease, color .2s ease; }
+  a.tag:hover{ border-color:var(--accent); color:var(--accent); }
+
+  .projects{ display:grid; gap:18px; }
+  .project{
+    background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+    padding:26px 28px; position:relative;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .project:hover{ transform:translateX(3px); }
+  .project h3{ font-size:18px; font-weight:600; margin-bottom:6px; }
+  .project p{ font-size:14.5px; color:var(--ink-soft); line-height:1.65; margin:0 0 14px; }
+  .project .tags .tag{ font-size:11px; padding:5px 9px; }
+  .project-meta{ font-size:11.5px; color:var(--accent-2); margin-bottom:10px; font-family:'IBM Plex Mono',monospace; }
+
+  .timeline{ border-left:2px solid var(--line); padding-left:26px; display:flex; flex-direction:column; gap:32px; }
+  .tl-item{ position:relative; }
+  .tl-item::before{
+    content:''; position:absolute; left:-31.5px; top:5px;
+    width:8px; height:8px;
+    background:var(--accent); box-shadow:0 0 0 4px var(--accent-glow);
+  }
+  .tl-item .mono{ font-size:11.5px; color:var(--accent); }
+  .tl-item h3{ font-size:16.5px; font-weight:600; margin:6px 0 4px; }
+  .tl-item p{ font-size:14px; color:var(--ink-soft); margin:0; }
+
+  footer{
+    padding:64px clamp(20px,5vw,64px) 46px; max-width:1000px;
+    border-top:1px solid var(--line); margin-top:16px;
+  }
+  footer h2{ font-size:clamp(26px,3.6vw,38px); font-weight:600; margin-bottom:14px; }
+  footer p{ color:var(--ink-soft); font-size:15.5px; margin-bottom:26px; max-width:500px; line-height:1.65; }
+  .contact-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:46px; }
+  .foot-bottom{ font-size:12px; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:'IBM Plex Mono',monospace; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } .waveform path{ stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">SAMSUL<span>.</span>MARZANA</div>
+  <button class="switch" id="themeToggle" aria-label="Toggle light and dark theme">
+    <span id="switchLabel">LIGHT</span>
+    <span class="switch-track"><span class="switch-thumb"></span></span>
+  </button>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">AI & Data Science Student · Kadayanallur, Tamil Nadu</div>
+  <h1>S. J. Samsul Marzana<br>turns raw data into<br><em>working models.</em></h1>
+  <p class="role">B.Tech Artificial Intelligence and Data Science student at J.P College of Engineering, Tenkasi — building skills in data science, machine learning, and Python, one project at a time.</p>
+  <svg class="waveform" viewBox="0 0 520 46" preserveAspectRatio="none">
+    <path d="M0,23 L40,23 L55,6 L70,40 L85,10 L100,36 L115,23 L160,23 L175,14 L190,32 L205,23 L260,23 L275,4 L290,42 L305,23 L360,23 L375,16 L390,30 L405,23 L460,23 L475,10 L490,36 L505,23 L520,23"/>
+  </svg>
+  <div class="hero-links">
+    <a href="#projects" class="btn primary">See my work</a>
+    <a href="resume.pdf" class="btn" download>Download Resume</a>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head"><span class="mono">§01</span><h2>About</h2></div>
+  <p class="about-body">
+    I'm a motivated <strong>B.Tech Artificial Intelligence and Data Science</strong> student, looking for opportunities to apply what I've learned in <strong>data science, machine learning, and Python</strong>. I enjoy contributing to hands-on projects and I'm steadily building my skills toward a career in technology.
+  </p>
+</section>
+
+<section id="skills">
+  <div class="section-head"><span class="mono">§02</span><h2>Skills</h2></div>
+  <div class="skill-groups">
+    <div class="skill-group">
+      <h3>Programming & Scripting</h3>
+      <div class="tags">
+        <span class="tag">Java (Advanced)</span>
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript (Basics)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data Analysis & Visualization</h3>
+      <div class="tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">MS Excel</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Dev Environments & Tools</h3>
+      <div class="tags">
+        <span class="tag">Eclipse</span>
+        <span class="tag">Jupyter Notebook</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Windows</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><span class="mono">§03</span><h2>Experience</h2></div>
+  <div class="projects">
+    <div class="project">
+      <h3>Data Science Intern — Thiranex</h3>
+      <div class="project-meta">22 June 2026 — 21 July 2026 · 30-day internship</div>
+      <p>Worked with Python, NumPy, Pandas, Matplotlib and Scikit-learn to perform data cleaning, preprocessing and exploratory data analysis. Built basic machine learning models and visualized results, sharpening analytical and problem-solving skills.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head"><span class="mono">§04</span><h2>Projects</h2></div>
+  <div class="projects">
+    <div class="project">
+      <h3>Pineapple Leaf Fiber — Eco-Friendly Heat-Reducing Bike Seat Cover</h3>
+      <div class="project-meta">MSME Idea Hackathon 2026</div>
+      <p>Proposed a renewable bike seat cover made from pineapple leaf fiber, promoting sustainable agricultural waste utilization through an eco-friendly, heat-reducing design.</p>
+      <div class="tags">
+        <span class="tag">Sustainability</span>
+        <span class="tag">Hackathon</span>
+        <span class="tag">Product Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head"><span class="mono">§05</span><h2>Education</h2></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="mono">2024 — 2028</span>
+      <h3>B.Tech, Artificial Intelligence & Data Science</h3>
+      <p>J.P College of Engineering, Tenkasi</p>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-head"><span class="mono">§06</span><h2>Certifications</h2></div>
+  <div class="tags">
+    <a href="certs/advanced-java.pdf" target="_blank" class="tag">Advanced Java — Silicon Software Services (2025) ↗</a>
+    <a href="certs/thiranex-internship.pdf" target="_blank" class="tag">Data Science Internship — Thiranex (2026) ↗</a>
+    <a href="certs/javascript-cursa.pdf" target="_blank" class="tag">JavaScript for Beginners — Cursa (2026) ↗</a>
+    <a href="certs/cryptography-cursa.pdf" target="_blank" class="tag">Advanced Topics in Cryptography — Cursa (2026) ↗</a>
+    <a href="certs/python-data-modeling.pdf" target="_blank" class="tag">Python Data Modeling: Dataclasses, Pydantic & Type Hints (2026) ↗</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Let's talk.</h2>
+  <p>Have an internship, a project, or just want to say hi — my inbox is open.</p>
+  <div class="contact-row">
+    <a href="mailto:samsulmarzana8@gmail.com" class="btn primary">Email me</a>
+    <a href="tel:8124200672" class="btn">Call</a>
+    <a href="https://www.linkedin.com/in/samsul-marzana-ba79a0420" class="btn">LinkedIn</a>
+    <a href="https://github.com/Marzana2525" class="btn">GitHub</a>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 S. J. Samsul Marzana · Kadayanallur, Tamil Nadu</span>
+    <span>Built with HTML & CSS</span>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const label = document.getElementById('switchLabel');
+  function applyTheme(mode){
+    if(mode === 'dark'){ root.classList.add('dark'); label.textContent = 'DARK'; }
+    else { root.classList.remove('dark'); label.textContent = 'LIGHT'; }
+  }
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+  toggle.addEventListener('click', () => {
+    applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+  });
+</script>
+
+</body>
+</html>
